@@ -26,6 +26,16 @@ Made for games, terminals, small screens and retro UI where most pixel fonts dro
 bdfconv -f 1 -m '32-382,8364' -n u8g2_font_raidynas_pixel_tf -o raidynas_pixel_u8g2.h dist/RaidynasPixel-11.bdf
 ```
 
+With Bazel (Bazel Central Registry):
+
+```starlark
+# MODULE.bazel
+bazel_dep(name = "raidynas_pixel", version = "1.1.0")
+
+# BUILD.bazel
+cc_binary(name = "clock", srcs = ["clock.c"], deps = ["@raidynas_pixel"])
+```
+
 The cell is 11 px high: 9 rows above the baseline (accents on capitals sit in rows 1–2), 2 below. `python embedded.py` rebuilds both files from `glifai.py`.
 
 ## Build from source

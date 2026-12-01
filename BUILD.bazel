@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+# Raidynas Pixel as a header-only C/C++ library: #include "raidynas_pixel.h"
+cc_library(
+    name = "raidynas_pixel",
+    hdrs = ["embedded/raidynas_pixel.h"],
+    strip_include_prefix = "embedded",
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "raidynas_pixel_test",
+    srcs = ["embedded/test/raidynas_pixel_test.c"],
+    deps = [":raidynas_pixel"],
+)
